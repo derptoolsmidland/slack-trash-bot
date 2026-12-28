@@ -61,20 +61,33 @@ To give the bot its face, upload [`docs/icon.png`](docs/icon.png) under
 Also check **Workspace settings → Settings & permissions → Message editing &
 deletion** in Slack: Owners and Admins must be allowed to delete messages.
 
-### 3. Fill in `.env`
+### 3. Download two files and add your tokens
 
-Copy `.env.example` to `.env` and paste in the tokens. The defaults are fine to
-start with; see [Settings](#settings) to pick your own emoji.
+With [Docker](https://docs.docker.com/get-started/get-docker/) installed, make a
+folder for the bot, open a terminal in it and run these. In Windows PowerShell,
+type `curl.exe` instead of `curl`. No Docker? See
+[Windows without Docker](#windows-without-docker).
+
+```bash
+curl -O https://raw.githubusercontent.com/derptoolsmidland/slack-trash-bot/main/compose.yaml
+```
+
+```bash
+curl -o .env https://raw.githubusercontent.com/derptoolsmidland/slack-trash-bot/main/.env.example
+```
+
+Open `.env` and paste in the three tokens. The other defaults are fine to start
+with; see [Settings](#settings) to pick your own emoji.
 
 > [!WARNING]
 > Keep `.env` private. The `xoxp-` token can delete any message in the workspace.
 
 ### 4. Start it
 
-With [Docker](https://docs.docker.com/get-started/get-docker/), from this folder:
+From the same folder:
 
 ```bash
-docker compose up -d --build
+docker compose up -d
 ```
 
 ```bash
@@ -83,7 +96,7 @@ docker compose logs -f
 
 You should see `Deleting as <your name>`, a preview mode notice and "Bolt app is
 running". It restarts by itself after a crash or a reboot, as long as Docker
-starts at boot. No Docker? See [Windows without Docker](#windows-without-docker).
+starts at boot.
 
 ### 5. Invite it to channels
 
@@ -186,11 +199,15 @@ Press Ctrl+C to stop; run the same command later to pick up where it left off.
 
 - **Run only one copy.** Slack splits events between copies. When you move the
   bot to another machine, stop the old one first.
-- **After editing `.env`:** `docker compose up -d`. After updating the code, add
-  `--build`.
+- **After editing `.env`:** `docker compose up -d`.
+- **Updating:** `docker compose pull`, then `docker compose up -d`. This follows the
+  1.x versions; see [Releases](https://github.com/derptoolsmidland/slack-trash-bot/releases)
+  for what changed.
+- **Changing the code:** download the project, follow the note in `compose.yaml` to
+  build it yourself, then run `docker compose up -d --build`.
 - **Delete history:** `trash_bot.log` records who triggered each delete, where,
   and how many messages. It's kept in a Docker volume along with the previews, so
-  rebuilding doesn't lose it. To copy it out:
+  updating doesn't lose it. To copy it out:
   `docker compose cp trash-bot:/data/trash_bot.log .`
 - **Stop it:** `docker compose down`. Adding `-v` also erases the delete history.
 - **Missed reactions:** ones added while the bot was off are picked up when it
@@ -203,8 +220,10 @@ Press Ctrl+C to stop; run the same command later to pick up where it left off.
 
 ## Windows without Docker
 
-With [Python](https://www.python.org/downloads/) 3.9 or newer installed, run
-these in this folder:
+Install [Python](https://www.python.org/downloads/) 3.9 or newer.
+[Download the project](https://github.com/derptoolsmidland/slack-trash-bot/releases/latest)
+and unzip it. In that folder, copy `.env.example` to `.env`, paste in your tokens
+and run:
 
 ```powershell
 python -m venv .venv

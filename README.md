@@ -37,8 +37,12 @@ permissions, and only Owners and Admins can delete other people's messages.
 
 **[Create the app in Slack](https://api.slack.com/apps?new_app=1&manifest_yaml=display_information%3A%0A%20%20name%3A%20Trash%20Bot%0A%20%20description%3A%20%22React%20with%20an%20emoji%20to%20delete%20a%20message%20and%20its%20whole%20thread.%22%0Afeatures%3A%0A%20%20bot_user%3A%0A%20%20%20%20display_name%3A%20Trash%20Bot%0A%20%20%20%20always_online%3A%20true%0A%20%20slash_commands%3A%0A%20%20%20%20-%20command%3A%20%2Ftrash-range%0A%20%20%20%20%20%20description%3A%20%22Delete%20messages%20from%20a%20date%20range%20in%20this%20channel%20%28preview%20first%29%22%0A%20%20%20%20%20%20usage_hint%3A%20%222024-01-01%202024-12-31%20%20%20or%3A%20before%202023-01-01%20%20%20or%3A%20all%22%0A%20%20%20%20%20%20should_escape%3A%20false%0Aoauth_config%3A%0A%20%20scopes%3A%0A%20%20%20%20user%3A%0A%20%20%20%20%20%20-%20chat%3Awrite%0A%20%20%20%20%20%20-%20search%3Aread%0A%20%20%20%20%20%20-%20files%3Awrite%0A%20%20%20%20bot%3A%0A%20%20%20%20%20%20-%20reactions%3Aread%0A%20%20%20%20%20%20-%20channels%3Ahistory%0A%20%20%20%20%20%20-%20groups%3Ahistory%0A%20%20%20%20%20%20-%20mpim%3Ahistory%0A%20%20%20%20%20%20-%20channels%3Aread%0A%20%20%20%20%20%20-%20groups%3Aread%0A%20%20%20%20%20%20-%20mpim%3Aread%0A%20%20%20%20%20%20-%20commands%0A%20%20%20%20%20%20-%20users%3Aread%0A%20%20%20%20%20%20-%20chat%3Awrite%0Asettings%3A%0A%20%20event_subscriptions%3A%0A%20%20%20%20bot_events%3A%0A%20%20%20%20%20%20-%20reaction_added%0A%20%20interactivity%3A%0A%20%20%20%20is_enabled%3A%20true%0A%20%20org_deploy_enabled%3A%20false%0A%20%20socket_mode_enabled%3A%20true%0A%20%20token_rotation_enabled%3A%20false%0A)**, pick your workspace and click through
 to **Create**. The link carries the settings from `manifest.yml`. If they don't
-show up, go to <https://api.slack.com/apps> → **Create New App** → **From a
+show up, go to <https://api.slack.com/apps> → **Create New App** → **Paste a
 manifest** and paste in that file.
+
+Slack shows two yellow notices here, and both are expected. "Created by a 3rd
+party" means the settings came from this project; you can read them right there.
+"Socket Mode requires additional setup" is the `xapp-` token in the next step.
 
 <img src="docs/icon.png" alt="Trash Bot icon: a wire wastebasket with big eyes and eyebrows" width="72" align="right">
 

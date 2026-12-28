@@ -1,0 +1,18 @@
+name: trash-bot
+services:
+  trash-bot:
+    build: .
+    init: true  # lets the bot stop promptly
+    restart: unless-stopped
+    env_file: .env  # the Slack tokens; never copied into the image
+    environment:
+      TZ: ${TIMEZONE:-UTC}  # set TIMEZONE in .env; /trash-range dates start at midnight there
+    volumes:
+      - data:/data
+    logging:
+      options:
+        max-size: 5m
+        max-file: "3"
+
+volumes:
+  data:

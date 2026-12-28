@@ -1,0 +1,38 @@
+display_information:
+  name: Trash Bot
+  description: "React with an emoji to delete a message and its whole thread."
+features:
+  bot_user:
+    display_name: Trash Bot
+    always_online: true
+  slash_commands:
+    - command: /trash-range
+      description: "Delete messages from a date range in this channel (preview first)"
+      usage_hint: "2024-01-01 2024-12-31   or: before 2023-01-01   or: all"
+      should_escape: false
+oauth_config:
+  scopes:
+    user:
+      - chat:write
+      - search:read
+      - files:write
+    bot:
+      - reactions:read
+      - channels:history
+      - groups:history
+      - mpim:history
+      - channels:read
+      - groups:read
+      - mpim:read
+      - commands
+      - users:read
+      - chat:write
+settings:
+  event_subscriptions:
+    bot_events:
+      - reaction_added
+  interactivity:
+    is_enabled: true
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

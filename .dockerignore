@@ -1,0 +1,6 @@
+# Only what the Dockerfile copies. Keeps tokens and message history out of the image.
+*
+!requirements.txt
+!trash_bot.py
+!range_command.py
+!bulk_delete.py

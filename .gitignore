@@ -1,0 +1,28 @@
+# Everything in this folder is ignored unless it's listed here, so tokens, logs,
+# message previews and stray copies can't be committed by accident. To publish a
+# new file, add a line for it. Never add .env: it holds the Slack tokens.
+/*
+
+!/.dockerignore
+!/.env.example
+!/.gitignore
+!/bulk_delete.py
+!/compose.yaml
+!/Dockerfile
+!/install-autostart.ps1
+!/LICENSE
+!/manifest.yml
+!/range_command.py
+!/README.md
+!/requirements.txt
+!/test_trash_bot.py
+!/trash_bot.py
+!/uninstall-autostart.ps1
+
+# Only these pictures from docs/.
+!/docs/
+/docs/*
+!/docs/banner.png
+!/docs/demo.gif
+!/docs/icon.png
+!/docs/trash-range.png

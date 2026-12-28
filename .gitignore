@@ -19,6 +19,13 @@
 !/trash_bot.py
 !/uninstall-autostart.ps1
 
+# Only this file from .github/.
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/publish.yml
+
 # Only these pictures from docs/.
 !/docs/
 /docs/*
